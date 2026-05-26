@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勞務費用申請單</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --gray-900: #111111;
+  --gray-800: #1c1c1c;
+  --gray-700: #2e2e2e;
+  --gray-600: #444444;
+  --gray-500: #6b6b6b;
+  --gray-400: #909090;
+  --gray-300: #b8b8b8;
+  --gray-200: #d4d4d4;
+  --gray-100: #e8e8e8;
+  --gray-50: #f4f4f4;
+  --white: #fafafa;
+  --accent: #0a0a0a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--gray-100);
+  font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+  padding: 0;
+  color: var(--black);
+}
+
+/* ─── TOP BAR ─── */
+.topbar {
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.topbar-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+.topbar-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--gray-700);
+}
+.topbar-doc {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-500);
+  letter-spacing: 2px;
+}
+.topbar-right {
+  display: flex;
+  gap: 8px;
+}
+.top-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 7px 16px;
+  border: 1px solid var(--gray-700);
+  background: transparent;
+  color: var(--gray-400);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+.top-btn:hover { background: var(--gray-800); color: var(--white); border-color: var(--gray-600); }
+.top-btn.primary { background: var(--white); color: var(--black); border-color: var(--white); }
+.top-btn.primary:hover { background: var(--gray-200); }
+
+/* ─── MAIN LAYOUT ─── */
+.page-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ─── DOC HEADER ─── */
+.doc-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 48px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--black);
+}
+.doc-title-block {}
+.doc-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-500);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.doc-title {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: 8px;
+  line-height: 1;
+}
+.doc-title-en {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--gray-400);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+.doc-meta {
+  text-align: right;
+}
+.doc-meta-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gray-500);
+  letter-spacing: 1px;
+  line-height: 2;
+}
+.doc-meta-item span {
+  color: var(--gray-800);
+  font-weight: 500;
+}
+
+/* ─── SECTION ─── */
+.section {
+  margin-bottom: 40px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--white);
+  background: var(--black);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gray-600);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--gray-200);
+}
+
+/* ─── FIELD GRID ─── */
+.field-grid {
+  display: grid;
+  gap: 0;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), 1fr);
+  gap: 0;
+}
+.field-row.cols-1 { --cols: 1; }
+.field-row.cols-3 { --cols: 3; }
+
+.field {
+  padding: 18px 24px 18px 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+.field-row .field:not(:last-child) {
+  border-right: 1px solid var(--gray-200);
+  padding-right: 24px;
+  margin-right: 0;
+}
+.field-row .field:not(:first-child) {
+  padding-left: 24px;
+}
+
+.field-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--gray-400);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.req-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--gray-800);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--black);
+  padding: 0;
+  line-height: 1.6;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--gray-300);
+  font-size: 13px;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+}
+.field textarea {
+  resize: none;
+  min-height: 72px;
+  font-size: 14px;
+}
+
+/* Amount input */
+.amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.currency-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gray-400);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.amount-row input {
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px;
+}
+
+/* ─── DEDUCTION TABLE ─── */
+.deduction-block {
+  display: none;
+  margin-top: 6px;
+  animation: fadeUp 0.25s ease;
+}
+.deduction-block.visible { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.deduction-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--gray-900);
+  margin-bottom: 0;
+}
+.notice-bar {
+  width: 3px;
+  height: 100%;
+  min-height: 32px;
+  background: var(--white);
+  flex-shrink: 0;
+}
+.notice-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+.notice-text strong { color: var(--white); }
+
+.deduction-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0;
+}
+.deduction-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  padding: 12px 20px;
+  text-align: left;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+  font-weight: 500;
+}
+.deduction-table th:last-child { text-align: right; }
+.deduction-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  vertical-align: middle;
+}
+.deduction-table tr:last-child td { border-bottom: none; }
+
+.td-code {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.td-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--black);
+}
+.td-name-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-400);
+  letter-spacing: 1px;
+  margin-top: 3px;
+}
+.td-rate {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--gray-600);
+  text-align: center;
+}
+.td-basis {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+.td-amount {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ─── TOTAL PANEL ─── */
+.total-panel {
+  background: var(--black);
+  padding: 0;
+  margin-top: 40px;
+}
+.total-inner {
+  padding: 32px 36px;
+}
+.total-rows {}
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-800);
+}
+.total-row:last-child { border-bottom: none; }
+
+.tr-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.tr-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gray-500);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.tr-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gray-700);
+  letter-spacing: 1px;
+}
+.tr-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--gray-300);
+  letter-spacing: 1px;
+}
+.tr-value.deduct { color: var(--gray-600); }
+
+.total-divider {
+  height: 1px;
+  background: var(--gray-600);
+  margin: 4px 0;
+}
+
+.total-final-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0 8px;
+}
+.tf-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--gray-400);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.tf-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: -1px;
+}
+.tf-currency {
+  font-size: 16px;
+  color: var(--gray-500);
+  margin-right: 4px;
+}
+
+.total-footer {
+  background: var(--gray-900);
+  padding: 14px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.total-footer-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gray-600);
+  letter-spacing: 1.5px;
+  line-height: 1.7;
+}
+
+/* ─── SIGNATURE AREA ─── */
+.sig-area {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--gray-200);
+}
+.sig-box {
+  padding: 24px;
+  text-align: center;
+  border-right: 1px solid var(--gray-200);
+}
+.sig-box:last-child { border-right: none; }
+.sig-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gray-400);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+.sig-line {
+  height: 1px;
+  background: var(--gray-300);
+  margin: 0 12px;
+}
+.sig-name-below {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--gray-400);
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+/* ─── PRINT ─── */
+@media print {
+  body { background: white; }
+  .topbar { display: none; }
+  .page-wrap { padding: 24px; max-width: 100%; }
+  .total-panel { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .deduction-notice { background: #111 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 0 20px; }
+  .page-wrap { padding: 32px 16px 60px; }
+  .doc-header { grid-template-columns: 1fr; }
+  .doc-meta { text-align: left; margin-top: 16px; }
+  .field-row { grid-template-columns: 1fr !important; }
+  .field-row.cols-3 { grid-template-columns: 1fr !important; }
+  .field-row .field:not(:last-child) { border-right: none; padding-right: 0; }
+  .field-row .field:not(:first-child) { padding-left: 0; }
+  .doc-title { font-size: 24px; letter-spacing: 4px; }
+  .total-panel .tf-value { font-size: 26px; }
+  .sig-area { grid-template-columns: 1fr; }
+  .sig-box { border-right: none; border-bottom: 1px solid var(--gray-200); }
+  .sig-box:last-child { border-bottom: none; }
+  .deduction-table { font-size: 12px; }
+  .deduction-table th, .deduction-table td { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-logo">Labor Form</span>
+    <div class="topbar-divider"></div>
+    <span class="topbar-doc">勞務費用申請單 / Tax Document</span>
+  </div>
+  <div class="topbar-right">
+    <button class="top-btn" onclick="resetForm()">Reset</button>
+    <button class="top-btn primary" onclick="window.print()">Print / PDF</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- DOC HEADER -->
+  <div class="doc-header">
+    <div class="doc-title-block">
+      <div class="doc-label">/ Document Type 001</div>
+      <div class="doc-title">勞務費用申請單</div>
+      <div class="doc-title-en">Labor Service Payment Application</div>
+    </div>
+    <div class="doc-meta">
+      <div class="doc-meta-item">Date <span id="display-date">—</span></div>
+      <div class="doc-meta-item">Doc No. <span id="doc-no">—</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: PAYEE INFO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">受款人資料 / Payee Information</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field-row cols-3">
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>受款人姓名</div>
+          <input type="text" id="name" placeholder="姓名" autocomplete="off">
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>身分證字號</div>
+          <input type="text" id="id-number" placeholder="A123456789" maxlength="10" autocomplete="off"
+            style="font-family:'DM Mono',monospace; letter-spacing:2px;">
+        </div>
+        <div class="field">
+          <div class="field-label">聯絡電話</div>
+          <input type="text" id="phone" placeholder="0912-345-678" autocomplete="off"
+            style="font-family:'DM Mono',monospace;">
+        </div>
+      </div>
+      <div class="field-row cols-1">
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>戶籍地址</div>
+          <input type="text" id="address" placeholder="縣市 / 鄉鎮市區 / 村里鄰 / 街路巷弄號" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SERVICE DETAIL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">勞務明細 / Service Details</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>勞務費用金額</div>
+          <div class="amount-row">
+            <span class="currency-tag">NTD</span>
+            <input type="number" id="amount" placeholder="0" min="0" step="1" oninput="calculate()">
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>匯款日期</div>
+          <input type="date" id="transfer-date">
+        </div>
+      </div>
+      <div class="field-row cols-1">
+        <div class="field" style="border-bottom: none;">
+          <div class="field-label"><span class="req-dot"></span>勞務內容說明</div>
+          <textarea id="service-content" placeholder="請描述本次勞務工作項目、執行內容及服務期間……"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: DEDUCTIONS (conditional) -->
+  <div class="deduction-block" id="deduction-block">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div class="section-title">法定扣繳項目 / Statutory Deductions</div>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="deduction-notice">
+        <div class="notice-bar"></div>
+        <div class="notice-text">
+          單次給付金額超過 <strong>NT$20,000</strong>，依法應代扣
+          <strong>二代健保補充保費（2.11%）</strong> 及
+          <strong>各類所得扣繳稅款（10%）</strong>，
+          由付款單位代為扣繳後匯款。
+        </div>
+      </div>
+
+      <table class="deduction-table">
+        <thead>
+          <tr>
+            <th style="width:90px">Code</th>
+            <th>扣繳項目</th>
+            <th style="text-align:center">費率</th>
+            <th>計算基礎</th>
+            <th>扣繳金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-code">NHI-S</td>
+            <td>
+              <div class="td-name">二代健保補充保費</div>
+              <div class="td-name-sub">2nd-Gen NHI Supplemental Premium</div>
+            </td>
+            <td class="td-rate">2.11%</td>
+            <td class="td-basis">全額計算</td>
+            <td class="td-amount" id="nhi-amount">NT$ 0</td>
+          </tr>
+          <tr>
+            <td class="td-code">INC-W</td>
+            <td>
+              <div class="td-name">各類所得扣繳稅款</div>
+              <div class="td-name-sub">Income Tax Withholding</div>
+            </td>
+            <td class="td-rate">10%</td>
+            <td class="td-basis">全額計算</td>
+            <td class="td-amount" id="tax-amount">NT$ 0</td>
+          </tr>
+          <tr style="background: var(--gray-50);">
+            <td class="td-code" style="color:var(--gray-600)">TOTAL</td>
+            <td>
+              <div class="td-name" style="font-weight:700;">合計扣繳金額</div>
+              <div class="td-name-sub">Total Deductions</div>
+            </td>
+            <td class="td-rate" style="color:var(--black);font-weight:700;" id="total-rate">—</td>
+            <td class="td-basis"></td>
+            <td class="td-amount" id="total-deduct" style="font-weight:700; font-size:18px;">NT$ 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOTAL PANEL -->
+  <div class="total-panel">
+    <div class="total-inner">
+      <div class="total-rows">
+        <div class="total-row">
+          <div class="tr-label">
+            <span class="tr-name">勞務費用</span>
+            <span class="tr-sub">Gross Labor Fee</span>
+          </div>
+          <span class="tr-value" id="t-gross">NT$ 0</span>
+        </div>
+        <div class="total-row" id="t-row-nhi" style="display:none;">
+          <div class="tr-label">
+            <span class="tr-name">（－）二代健保補充保費</span>
+            <span class="tr-sub">NHI Supplemental Premium @ 2.11%</span>
+          </div>
+          <span class="tr-value deduct" id="t-nhi">− NT$ 0</span>
+        </div>
+        <div class="total-row" id="t-row-tax" style="display:none;">
+          <div class="tr-label">
+            <span class="tr-name">（－）各類所得扣繳稅款</span>
+            <span class="tr-sub">Income Tax Withholding @ 10%</span>
+          </div>
+          <span class="tr-value deduct" id="t-tax">− NT$ 0</span>
+        </div>
+      </div>
+
+      <div class="total-divider"></div>
+
+      <div class="total-final-row">
+        <div class="tf-label">實際匯款金額<br><span style="font-size:8px;letter-spacing:2px;color:var(--gray-600);">Net Transfer Amount</span></div>
+        <div class="tf-value"><span class="tf-currency">NT$</span><span id="t-net">0</span></div>
+      </div>
+    </div>
+    <div class="total-footer">
+      <div class="total-footer-note">
+        本申請單作為報稅憑證使用　/　For Tax Filing Purposes<br>
+        扣繳稅款由付款單位代為向稅捐機關繳納
+      </div>
+      <div class="total-footer-note" style="text-align:right;">
+        健保費率：2.11%　/　扣繳稅率：10%<br>
+        計算基礎：全額勞務費用
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE AREA -->
+  <div class="sig-area">
+    <div class="sig-box">
+      <div class="sig-label">申請人簽名 / Applicant</div>
+      <div class="sig-line"></div>
+      <div class="sig-name-below" id="sig-name">　</div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">主管核准 / Approved By</div>
+      <div class="sig-line"></div>
+      <div class="sig-name-below">　</div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">財務確認 / Finance</div>
+      <div class="sig-line"></div>
+      <div class="sig-name-below">　</div>
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+const THRESHOLD = 20000;
+const NHI_RATE  = 0.0211;
+const TAX_RATE  = 0.10;
+
+// init
+document.getElementById('transfer-date').valueAsDate = new Date();
+document.getElementById('doc-no').textContent = 'LBR-' + Date.now().toString(36).toUpperCase().slice(-6);
+updateDate();
+
+document.getElementById('transfer-date').addEventListener('change', updateDate);
+document.getElementById('name').addEventListener('input', function(){
+  document.getElementById('sig-name').textContent = this.value || '　';
+});
+
+function updateDate() {
+  const d = document.getElementById('transfer-date').value;
+  if (d) {
+    const dt = new Date(d);
+    document.getElementById('display-date').textContent =
+      dt.toLocaleDateString('zh-TW', { year:'numeric', month:'2-digit', day:'2-digit' });
+  }
+}
+
+function fmt(n) {
+  return 'NT$ ' + Math.round(n).toLocaleString('zh-TW');
+}
+function fmtNum(n) {
+  return Math.round(n).toLocaleString('zh-TW');
+}
+
+function calculate() {
+  const raw = parseFloat(document.getElementById('amount').value) || 0;
+  const deductBlock = document.getElementById('deduction-block');
+
+  document.getElementById('t-gross').textContent = fmt(raw);
+
+  if (raw > THRESHOLD) {
+    const nhi  = Math.floor(raw * NHI_RATE);
+    const tax  = Math.floor(raw * TAX_RATE);
+    const total_d = nhi + tax;
+    const net  = raw - total_d;
+    const combined_rate = ((total_d / raw) * 100).toFixed(2);
+
+    // deduction table
+    document.getElementById('nhi-amount').textContent   = fmt(nhi);
+    document.getElementById('tax-amount').textContent   = fmt(tax);
+    document.getElementById('total-deduct').textContent = fmt(total_d);
+    document.getElementById('total-rate').textContent   = combined_rate + '%';
+
+    // total panel
+    document.getElementById('t-nhi').textContent  = '− ' + fmt(nhi);
+    document.getElementById('t-tax').textContent  = '− ' + fmt(tax);
+    document.getElementById('t-net').textContent  = fmtNum(net);
+
+    document.getElementById('t-row-nhi').style.display = 'flex';
+    document.getElementById('t-row-tax').style.display = 'flex';
+
+    if (!deductBlock.classList.contains('visible')) {
+      deductBlock.classList.add('visible');
+      deductBlock.style.display = 'block';
+    }
+  } else {
+    document.getElementById('t-row-nhi').style.display = 'none';
+    document.getElementById('t-row-tax').style.display = 'none';
+    document.getElementById('t-net').textContent = fmtNum(raw);
+    deductBlock.classList.remove('visible');
+    deductBlock.style.display = 'none';
+  }
+}
+
+function resetForm() {
+  ['name','id-number','phone','address','service-content'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('amount').value = '';
+  document.getElementById('transfer-date').valueAsDate = new Date();
+  document.getElementById('sig-name').textContent = '　';
+  document.getElementById('doc-no').textContent = 'LBR-' + Date.now().toString(36).toUpperCase().slice(-6);
+  updateDate();
+  calculate();
+}
+</script>
+</body>
+</html>
