@@ -596,10 +596,37 @@ body {
     </div>
   </div>
 
-  <!-- SECTION 2: SERVICE DETAIL -->
+  <!-- SECTION 2: BANK INFO -->
   <div class="section">
     <div class="section-header">
       <div class="section-num">02</div>
+      <div class="section-title">收款帳戶資料 / Bank Account Information</div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field-row cols-3">
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>銀行名稱</div>
+          <input type="text" id="bank-name" placeholder="例：台灣銀行" autocomplete="off">
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>帳戶名稱</div>
+          <input type="text" id="bank-account-name" placeholder="帳戶戶名" autocomplete="off">
+        </div>
+        <div class="field">
+          <div class="field-label"><span class="req-dot"></span>帳號</div>
+          <input type="text" id="bank-account-no" placeholder="000-000-000000" autocomplete="off"
+            style="font-family:'DM Mono',monospace; letter-spacing:2px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SERVICE DETAIL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03</div>
       <div class="section-title">勞務明細 / Service Details</div>
       <div class="section-line"></div>
     </div>
@@ -631,7 +658,7 @@ body {
   <div class="deduction-block" id="deduction-block">
     <div class="section">
       <div class="section-header">
-        <div class="section-num">03</div>
+        <div class="section-num">04</div>
         <div class="section-title">法定扣繳項目 / Statutory Deductions</div>
         <div class="section-line"></div>
       </div>
@@ -831,7 +858,7 @@ function calculate() {
 }
 
 function resetForm() {
-  ['name','id-number','phone','address','service-content'].forEach(id => {
+  ['name','id-number','phone','address','bank-name','bank-account-name','bank-account-no','service-content'].forEach(id => {
     document.getElementById(id).value = '';
   });
   document.getElementById('amount').value = '';
